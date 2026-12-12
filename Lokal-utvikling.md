@@ -1,49 +1,63 @@
-# Lokal utvikling
+# Kjør Nordly lokalt
 
-Denne siden viser hvordan du starter Nordly lokalt. Forutsetter .NET 10 SDK og Docker.
+Du trenger .NET 10 SDK og Docker.
 
-## 1. Start PostgreSQL
+## Start databasen
 
-Kjør i rotmappen til repoet:
+Kjør fra hovedmappen i repoet:
 
-    docker compose up -d
+```bash
+docker compose up -d
+```
 
-## 2. Sett lokal tilkobling
+## Lagre databaseadressen
 
-Lagre tilkoblingen som User Secret for webprosjektet:
+Lagre tilkoblingen som en User Secret for webappen:
 
-    dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=nordly;Username=postgres;Password=postgres" --project Nordly.Web
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=nordly;Username=postgres;Password=postgres" --project Nordly.Web
+```
 
-## 3. Opprett databasetabellene
+## Lag tabellene i databasen
 
 Installer EF Core-verktøyet hvis du ikke har det:
 
-    dotnet tool install --global dotnet-ef --version 10.0.16
+```bash
+dotnet tool install --global dotnet-ef --version 10.0.16
+```
 
-Kjør migreringene mot den lokale databasen:
+Kjør databasemigreringene:
 
-    ConnectionStrings__DefaultConnection="Host=localhost;Port=5432;Database=nordly;Username=postgres;Password=postgres" dotnet ef database update --project Nordly.Infrastructure --startup-project Nordly.Web
+```bash
+ConnectionStrings__DefaultConnection="Host=localhost;Port=5432;Database=nordly;Username=postgres;Password=postgres" dotnet ef database update --project Nordly.Infrastructure --startup-project Nordly.Web
+```
 
-## 4. Start appen
+## Start appen
 
-    dotnet run --project Nordly.Web
+```bash
+dotnet run --project Nordly.Web
+```
 
-## Stripe og e-post lokalt
+## Stripe og e-post
 
-Appen kan starte uten Stripe og Brevo. Da er betaling, passordfri innlogging og nyhetsbrev slått av. Hvis du vil prøve dem, legg disse verdiene i User Secrets:
+Nordly starter også uten Stripe og Brevo. Da kan du ikke betale, logge inn med kode eller bruke nyhetsbrevet.
 
-- Stripe:SecretKey – bruk kun en testnøkkel som starter med sk_test_
-- Stripe:WebhookSecret – signaturhemmeligheten fra Stripe CLI eller testoppsettet
-- Email:BrevoApiKey og Email:FromAddress – e-post via Brevo
+For å prøve disse funksjonene, lagre verdiene som User Secrets:
 
-Ikke legg nøkler i kildekoden, wiki-sider eller commits. Utenfor Development kreves begge Stripe-verdiene.
+- `Stripe:SecretKey`: bruk bare en testnøkkel som starter med `sk_test_`.
+- `Stripe:WebhookSecret`: hemmeligheten som Stripe bruker for å signere betalingsbekreftelser.
+- `Email:BrevoApiKey` og `Email:FromAddress`: brukes til å sende e-post med Brevo.
 
-## Tester
+Ikke legg nøkler i koden, Wiki-en eller commits. Utenfor Development må begge Stripe-verdiene være satt.
 
-Enkle tester kan kjøres slik:
+## Kjør testene
 
-    dotnet test
+```bash
+dotnet test
+```
 
-Tester som trenger PostgreSQL eller Chromium hoppes over hvis testoppsettet mangler. For å kjøre hele pakken, opprett en egen testdatabase og følg [testguiden](https://github.com/Khhashi/Nordly/blob/main/docs/TESTING.md). Bruk aldri produksjonsdatabasen som testdatabase.
+Noen tester trenger PostgreSQL eller Chromium. De hoppes over hvis du ikke har satt dem opp. Følg [testguiden](https://github.com/Khhashi/Nordly/blob/main/docs/TESTING.md) for å kjøre alle testene.
+
+Lag en egen testdatabase. Bruk aldri produksjonsdatabasen til testing.
 
 Tilbake til [[Home]].
