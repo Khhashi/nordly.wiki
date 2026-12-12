@@ -1,39 +1,39 @@
-# Arkitektur
+# Hvordan Nordly er bygget
 
-Nordly er delt i tre .NET-prosjekter. Retningen på avhengighetene gjør at forretningsreglene kan testes uten database, Stripe eller ASP.NET.
+Nordly har tre .NET-prosjekter. Reglene for nettbutikken kan testes uten database, Stripe eller webserver.
 
-| Prosjekt | Ansvar | Avhenger av |
+| Prosjekt | Hva det gjør | Bruker |
 |---|---|---|
 | Nordly.Domain | Produkter, ordre, fraktregler og grensesnitt | Ingen andre Nordly-prosjekter |
-| Nordly.Infrastructure | PostgreSQL, Entity Framework Core og lagring | Domain |
-| Nordly.Web | Razor Pages, handlekurv, innlogging, betaling og e-post | Domain og Infrastructure |
+| Nordly.Infrastructure | Lagring i PostgreSQL med Entity Framework Core | Nordly.Domain |
+| Nordly.Web | Nettsider, handlekurv, innlogging, betaling og e-post | Nordly.Domain og Nordly.Infrastructure |
 
-## Betalings- og ordrebehandling
+## Betaling og ordre
 
-1. Webappen oppretter en Stripe Checkout-økt fra handlekurvens varer.
-2. Stripe sender kunden tilbake til Nordly og sender samtidig en signert webhook.
-3. Begge inngangene bruker CheckoutOrderProcessor.
-4. Behandleren lagrer en ordre bare hvis økten er betalt og den ikke allerede finnes.
-5. En unik indeks på Stripe Checkout-økten hindrer doble ordre også ved samtidige forespørsler.
+1. Nettsiden lager en Stripe Checkout-økt fra varene i handlekurven.
+2. Stripe sender kunden tilbake til Nordly og sender en signert melding til appen.
+3. Begge deler bruker samme ordrebehandler: `CheckoutOrderProcessor`.
+4. En ordre lagres bare når betalingen er godkjent, og ordren ikke finnes fra før.
+5. En unik databaseindeks hindrer at samme Stripe-økt lager flere ordre, også hvis to meldinger kommer samtidig.
 
-Nordly godtar bare Stripe-testnøkler. Hvis lagringen feiler, svarer webhooken med feil slik at Stripe kan prøve igjen.
+Nordly bruker bare Stripe-testnøkler. Hvis lagringen feiler, får Stripe beskjed om å prøve igjen.
 
 ## Data og kundekonto
 
 - PostgreSQL lagrer produkter, ordre og nyhetsbrevabonnementer.
-- Entity Framework Core håndterer skjemaendringer gjennom migreringer.
-- Engangskoder til innlogging lagres som hash, utløper etter 10 minutter og har begrenset antall forsøk.
-- Kunden ser bare ordre knyttet til den bekreftede e-postadressen sin.
-- Demodata, kontoer og ordre ryddes etter 30 dager.
+- Entity Framework Core brukes til å endre databasetabellene.
+- Innloggingskoder lagres som hash. De virker i 10 minutter og har et begrenset antall forsøk.
+- Kunden kan bare se ordre som hører til den bekreftede e-postadressen.
+- Demo-data, kontoer og ordre slettes etter 30 dager.
 
 ## Sikkerhet og drift
 
-- Hemmeligheter kommer fra miljøvariabler eller User Secrets, ikke fra kodebasen.
-- Stripe-webhooks signaturkontrolleres.
-- Content-Security-Policy begrenser nettleserressurser, og appen hindrer visning i ramme.
-- Data Protection-nøkler lagres i PostgreSQL slik at innlogging og skjemaer overlever omstarter.
-- /health kontrollerer databasen. /ping svarer uten å vekke databasen.
+- Nøkler og passord lagres som miljøvariabler eller User Secrets, aldri i koden.
+- Stripe kontrollerer at betalingsmeldingene er ekte.
+- Content-Security-Policy begrenser hva nettleseren kan laste inn. Appen kan ikke vises inne i en annen nettside.
+- Data Protection-nøkler lagres i PostgreSQL. Derfor virker innlogging og skjemaer også etter omstart.
+- `/health` sjekker databasen. `/ping` svarer uten å koble til databasen.
 
-Se [detaljert arkitekturdokument](https://github.com/Khhashi/Nordly/blob/main/docs/ARCHITECTURE.md) for systemdiagrammer, datamodell, fullstendige flyter og designbeslutninger.
+Les [detaljert arkitekturdokumentasjon](https://github.com/Khhashi/Nordly/blob/main/docs/ARCHITECTURE.md) for diagrammer, data og hele flytene.
 
 Tilbake til [[Home]].
