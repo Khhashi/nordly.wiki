@@ -1,32 +1,32 @@
 # Utrulling og bidrag
 
-## Utrulling
+## Legg ut en ny versjon
 
-Nordly kjører som Docker-container på Render og bruker PostgreSQL hos Neon. Appen kjører ikke migreringer automatisk ved oppstart; databasen må være oppdatert før den nye appversjonen startes.
+Nordly kjører som en Docker-app på Render. Databasen ligger hos Neon. Appen oppdaterer ikke databasen automatisk når den starter. Oppdater databasen før du legger ut en versjon som endrer den.
 
-Før en produksjonssetting som endrer databasen:
+Slik gjør du det:
 
-1. Gå til GitHub Actions og kjør workflowen Production database migrations fra main.
-2. Bruk GitHub-miljøet production og bekreft jobben når den ber om godkjenning.
-3. Workflowen bygger valgt main-commit og kjører EF Core-migreringene. Den ruller ikke ut appen.
-4. Når migreringene er ferdige, rull ut samme commit i Render.
+1. Åpne GitHub Actions og start **Production database migrations** fra `main`.
+2. Velg miljøet `production` og godkjenn jobben når GitHub ber om det.
+3. Jobben lager appen fra valgt commit og oppdaterer databasen. Den legger ikke ut appen.
+4. Når jobben er ferdig, legg ut samme commit i Render.
 
-Ikke legg tilkoblingsstrengen i repoet, logger eller chat. Se [utrullingsdokumentet](https://github.com/Khhashi/Nordly/blob/main/docs/DEPLOYMENT.md) for detaljer og første gangs oppsett.
+Ikke legg databaseadressen i GitHub, logger eller chat. Les [utrullingsguiden](https://github.com/Khhashi/Nordly/blob/main/docs/DEPLOYMENT.md) for detaljer og første oppsett.
 
-## Bidra
+## Bidra til prosjektet
 
-1. Finn en eksisterende issue eller opprett en som beskriver endringen.
-2. Lag en gren med et kort, beskrivende navn.
-3. Gjør endringen og legg til tester for ny funksjonalitet.
-4. Kjør relevante tester. Bruk bare en dedikert testdatabase.
-5. Åpne en pull request som lenker til issuen.
+1. Finn en issue som passer, eller lag en ny som forklarer endringen.
+2. Lag en gren med et kort navn som beskriver arbeidet.
+3. Gjør endringen. Legg til tester når du lager ny funksjonalitet.
+4. Kjør testene du trenger. Bruk bare en egen testdatabase.
+5. Lag en pull request og lenk til issuen.
 
-Hold pull requests små og forklar hva som er endret og hvorfor. Oppdater dokumentasjonen når oppførselen endres. Alle GitHub Actions-sjekkene skal være grønne.
+Hold pull requests små. Skriv hva du har endret og hvorfor. Oppdater dokumentasjonen hvis appen oppfører seg annerledes. Alle GitHub Actions-sjekkene skal være grønne før endringen slås sammen.
 
-Forretningsregler hører hjemme i Nordly.Domain. Ikke legg hemmeligheter i Git. Betalingsflyt testes bare med Stripe testmodus. Se [bidragsguiden](https://github.com/Khhashi/Nordly/blob/main/CONTRIBUTING.md) og [testguiden](https://github.com/Khhashi/Nordly/blob/main/docs/TESTING.md) før du åpner en pull request.
+Legg regler for nettbutikken i Nordly.Domain. Ikke lagre hemmeligheter i Git. Test betalinger bare med Stripe testmodus. Les [bidragsguiden](https://github.com/Khhashi/Nordly/blob/main/CONTRIBUTING.md) og [testguiden](https://github.com/Khhashi/Nordly/blob/main/docs/TESTING.md) før du lager en pull request.
 
-## Rapportere sikkerhetsfeil
+## Meld fra om sikkerhetsfeil
 
-Ikke opprett en offentlig issue med detaljer om en sårbarhet. Følg [sikkerhetspolicyen](https://github.com/Khhashi/Nordly/blob/main/SECURITY.md).
+Ikke lag en offentlig issue med detaljer om en sikkerhetsfeil. Følg [sikkerhetspolicyen](https://github.com/Khhashi/Nordly/blob/main/SECURITY.md).
 
 Tilbake til [[Home]].
