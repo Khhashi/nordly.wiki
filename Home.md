@@ -1,43 +1,43 @@
 # Nordly
 
-Velkommen til utviklerwikien for Nordly, en nettbutikk bygget med .NET 10, Razor Pages og PostgreSQL. Her finner du en rask vei inn i prosjektet og lenker til mer detaljert dokumentasjon.
+Velkommen til wikien for Nordly. Her finner du hjelp til å starte appen, forstå hvordan den er bygget og bidra til prosjektet.
 
-> Nordly er en demo. Betalinger går kun gjennom Stripe testmodus. Ikke bruk ekte person- eller kortopplysninger.
+> Nordly er en demo. Betalinger bruker bare Stripe testmodus. Ikke bruk ekte person- eller kortopplysninger.
 
-## Kom i gang
+## Start her
 
-- [[Lokal utvikling|Lokal-utvikling]] – start databasen, kjør appen og test endringer
-- [[Arkitektur|Arkitektur]] – forstå lagene, ordrebehandlingen og viktige designvalg
-- [[Utrulling og bidrag|Utrulling-og-bidrag]] – produksjonssetting, migreringer og pull requests
+- [[Lokal utvikling|Lokal-utvikling]] – start appen på din maskin
+- [[Arkitektur|Arkitektur]] – se hvordan appen er bygget
+- [[Utrulling og bidrag|Utrulling-og-bidrag]] – legg ut appen eller bidra med endringer
 
-## Prosjektet kort fortalt
+## Hva gjør Nordly?
 
-Kunden kan bla i varer, bruke handlekurven og betale med Stripe Checkout. En signert webhook og retur fra Stripe går gjennom samme ordrebehandler, slik at samme Checkout-økt ikke lager flere ordre. Innlogging skjer med engangskode på e-post.
+Nordly er en nettbutikk. Kunder kan se varer, bruke handlekurven og betale med Stripe Checkout. Nordly lagrer ikke samme ordre flere ganger hvis Stripe sender flere betalingsmeldinger. Kunder logger inn med en kode på e-post.
 
-| Område | Teknologi |
+| Del | Teknologi |
 |---|---|
-| Web | ASP.NET Core 10, Razor Pages |
-| Forretningsregler | C# i Nordly.Domain |
-| Lagring | PostgreSQL og Entity Framework Core |
-| Betaling | Stripe Checkout, kun testmodus |
+| Nettside | ASP.NET Core 10 og Razor Pages |
+| Regler for nettbutikken | C# i Nordly.Domain |
+| Database | PostgreSQL og Entity Framework Core |
+| Betaling | Stripe Checkout i testmodus |
 | E-post | Brevo API |
 | Tester | NUnit og Playwright |
 | Drift | Docker, Render og Neon |
 
-## Dokumentasjon i kodebasen
+## Flere guider
 
-- [README og lokal oppstart](https://github.com/Khhashi/Nordly#kjør-lokalt)
-- [Arkitekturdokument](https://github.com/Khhashi/Nordly/blob/main/docs/ARCHITECTURE.md)
-- [Testguide](https://github.com/Khhashi/Nordly/blob/main/docs/TESTING.md)
-- [Utrullingsguide](https://github.com/Khhashi/Nordly/blob/main/docs/DEPLOYMENT.md)
-- [Bidragsguide](https://github.com/Khhashi/Nordly/blob/main/CONTRIBUTING.md)
-- [Sikkerhetspolicy](https://github.com/Khhashi/Nordly/blob/main/SECURITY.md)
+- [README og oppstart](https://github.com/Khhashi/Nordly#kjør-lokalt)
+- [Hvordan appen er bygget](https://github.com/Khhashi/Nordly/blob/main/docs/ARCHITECTURE.md)
+- [Kjør testene](https://github.com/Khhashi/Nordly/blob/main/docs/TESTING.md)
+- [Legg ut en ny versjon](https://github.com/Khhashi/Nordly/blob/main/docs/DEPLOYMENT.md)
+- [Bidra til prosjektet](https://github.com/Khhashi/Nordly/blob/main/CONTRIBUTING.md)
+- [Sikkerhet](https://github.com/Khhashi/Nordly/blob/main/SECURITY.md)
 
-## Viktige rammer
+## Husk
 
-- Bruk kun Stripe-testnøkler (sk_test_).
-- Legg hemmeligheter i User Secrets lokalt eller i miljøvariabler. Ikke legg dem i Git.
-- Bruk bare en egen testdatabase til integrasjons- og nettlesertester.
-- Nordly har ikke adminpanel eller lagerstyring.
+- Bruk bare Stripe-testnøkler som starter med `sk_test_`.
+- Lagre hemmeligheter i User Secrets eller miljøvariabler. Ikke legg dem i Git.
+- Bruk en egen testdatabase når du tester.
+- Nordly har ikke adminside eller lagerstyring.
 
-Se [[Lokal utvikling|Lokal-utvikling]] for oppstart.
+Se [[Lokal utvikling|Lokal-utvikling]] for å starte appen.
